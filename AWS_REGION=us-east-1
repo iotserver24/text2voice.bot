@@ -1,0 +1,24 @@
+
+### 4. Get API Keys:
+
+#### Telegram Bot:
+1. Talk to [@BotFather](https://t.me/BotFather) on Telegram
+2. Create a new bot and get the API token
+3. Get your API ID and hash from [my.telegram.org](https://my.telegram.org)
+
+#### Google Cloud TTS:
+1. Create a Google Cloud project
+2. Enable the Cloud Text-to-Speech API
+3. Create an API key in the credentials section
+
+#### Azure Speech Services:
+1. Create an Azure Speech Services resource
+2. Get the endpoint and API key from the Azure portal
+
+#### AWS Polly:
+1. Create an AWS account
+2. Create an IAM user with Polly permissions
+3. Get the access key and secret key
+
+### 5. Run the bot:
+

@@ -1,58 +1,49 @@
-# TikTok TTS Telegram Bot 🤖🎙️
+# Enhanced TikTok TTS Telegram Bot 🤖🎙️
 
-Welcome to the TikTok TTS Telegram Bot repository! This bot converts text messages into speech using the TikTok TTS (Text-to-Speech) service and sends the audio back to the user.
+Welcome to the Enhanced TikTok TTS Telegram Bot repository! This bot converts text messages into speech using multiple TTS (Text-to-Speech) services and sends the audio back to the user.
 
 ## Features ✨
 
-- Convert text to speech with various voices.
-- Easy-to-use Telegram interface.
-- Supports multiple languages and accents.
+### 🎯 Core Features
+- **Multiple TTS Providers**: Support for TikTok, Google Cloud, Azure, and AWS Polly
+- **Multi-language Support**: 79+ voices across 15+ languages
+- **Long Text Support**: Automatically splits long texts into manageable chunks
+- **Voice Customization**: Adjust speed and pitch for supported providers
+- **Service Status Monitoring**: Real-time availability checks for all providers
+
+### 🌟 Advanced Features
+- **User Preferences**: Save your favorite voice settings
+- **Voice Preview**: Test voices before converting
+- **Multiple Audio Formats**: MP3 output with high quality
+- **Error Handling**: Robust error recovery and user feedback
+- **Logging**: Comprehensive logging for debugging
+
+### 🌍 Supported Languages
+- English (US, UK, Australia)
+- Spanish (Spain, Mexico)
+- French
+- German
+- Italian
+- Portuguese
+- Russian
+- Chinese (Mandarin)
+- Japanese
+- Korean
+- Arabic
+- Hindi
+- Indonesian
 
 ## Requirements 🛠️
 
-- Python 3.x
-- `requests` library
+- Python 3.8+
 - `telethon` library
+- `requests` library
+- `python-dotenv` library
+- `boto3` library (for AWS Polly)
+- `google-cloud-texttospeech` library (for Google TTS)
+- `azure-cognitiveservices-speech` library (for Azure Speech)
 
 ## Installation and Usage 🚀
 
-1. Clone this repository:
+### 1. Clone the repository:
 
-    ```bash
-    git clone https://github.com/Harshit-shrivastav/TikTok-TTS-Bot.git
-    ```
-
-2. Install the required dependencies:
-
-    ```bash
-    pip install -r requirements.txt
-    ```
-
-3. Set up your Telegram bot:
-
-    - Create a new bot and get the API token from the BotFather on Telegram.
-    - Set the `API_ID`, `API_HASH`, and `BOT_TOKEN` as environment variables.
-
-4. Run the bot:
-
-    ```bash
-    python main.py
-    ```
-
-5. Interact with the bot by sending messages and selecting voices using the provided commands.
-
-## Commands 🤖
-
-- `/start`: Start the bot and receive a greeting message.
-
-## Contributing 🤝
-
-Contributions are welcome! If you have any ideas, enhancements, or bug fixes, feel free to open an issue or submit a pull request.
-
-## License 📝
-
-This project is licensed under the [MIT License](LICENSE).
-
----
-
-Feel free to ⭐ this repository if you found it helpful! Happy coding! 🚀
