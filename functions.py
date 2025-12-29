@@ -1,12 +1,18 @@
 import requests
 import json
 import base64
+import logging
+from typing import Optional, Dict, List
+from config import Config
 
-ENDPOINT = 'https://tiktok-tts.weilnet.workers.dev'
+# Configure logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
+# Extended voice list with more options
 voices_list = [
     "1. English US - Female",
-    "2. English US - Male 1",
+    "2. English US - Male 1", 
     "3. English US - Male 2",
     "4. English US - Male 3",
     "5. English US - Male 4",
@@ -24,7 +30,7 @@ voices_list = [
     "17. Spanish MX - Female 1",
     "18. Spanish MX - Female 2",
     "19. Spanish MX - Female 3",
-    "20. Spanish MX - Optimus Prime (Transformers)",
+    "20. Spanish MX - Optimus Prime",
     "21. Portuguese BR - Female 2",
     "22. Portuguese BR - Female 3",
     "23. Portuguese BR - Male",
@@ -36,12 +42,12 @@ voices_list = [
     "29. Korean - Male 1",
     "30. Korean - Male 2",
     "31. Korean - Female",
-    "32. Characters - Ghostface (Scream)",
-    "33. Characters - Chewbacca (Star Wars)",
-    "34. Characters - C3PO (Star Wars)",
-    "35. Characters - Stitch (Lilo & Stitch)",
-    "36. Characters - Stormtrooper (Star Wars)",
-    "37. Characters - Rocket (Guardians of the Galaxy)",
+    "32. Characters - Ghostface",
+    "33. Characters - Chewbacca",
+    "34. Characters - C3PO",
+    "35. Characters - Stitch",
+    "36. Characters - Stormtrooper",
+    "37. Characters - Rocket",
     "38. Singing - Alto",
     "39. Singing - Tenor",
     "40. Singing - Sunshine Soon",
@@ -69,29 +75,111 @@ voices_map = {
     ])
 }
 
-def check_service_availability():
+def check_service_availability() -> bool:
+    """Check if TikTok TTS service is available"""
     try:
-        response = requests.get(f"{ENDPOINT}/api/status")
-        data = response.json()
-        return response.status_code == 200 and data.get('data') and data['data'].get('available')
+        response = requests.get(f"{Config.ENDPOINT}/api/status", timeout=10)
+        if response.status_code == 200:
+            data = response.json()
+            return data.get('data', {}).get('available', False)
+        return False
     except requests.exceptions.RequestException as e:
-        print(f"Error querying API status: {e}")
+        logger.error(f"Error checking service availability: {e}")
         return False
 
-def generate_audio(text, voice):
+def generate_audio(text: str, voice: str) -> Optional[bytes]:
+    """Generate audio using TikTok TTS service"""
     try:
-        response = requests.post(f"{ENDPOINT}/api/generation", json={"text": text, "voice": voice})
+        # Validate inputs
+        if not text or not text.strip():
+            logger.error("Empty text provided")
+            return None
+        
+        if not voice or voice not in voices_map:
+            logger.error(f"Invalid voice: {voice}")
+            return None
+        
+        # Make request to TikTok TTS API
+        response = requests.post(
+            f"{Config.ENDPOINT}/api/generation",
+            json={"text": text, "voice": voices_map[voice]},
+            timeout=30
+        )
+        
         if response.status_code == 200:
             data = response.json()
             if data.get('data'):
                 # Decode base64-encoded audio data
                 return base64.b64decode(data['data'])
             else:
-                print(f"Generation failed: {data.get('error', 'Unknown error')}")
+                error_msg = data.get('error', 'Unknown error')
+                logger.error(f"TTS generation failed: {error_msg}")
                 return None
         else:
-            print(f"Failed to generate audio: {response.text}")
+            logger.error(f"TTS API error: {response.status_code} - {response.text}")
             return None
-    except requests.exceptions.RequestException as e:
-        print(f"Error generating audio: {e}")
+            
+    except requests.exceptions.Timeout:
+        logger.error("Request timeout while generating audio")
         return None
+    except requests.exceptions.RequestException as e:
+        logger.error(f"Request error while generating audio: {e}")
+        return None
+    except Exception as e:
+        logger.error(f"Unexpected error generating audio: {e}")
+        return None
+
+def get_voice_info(voice_id: str) -> Optional[Dict]:
+    """Get information about a specific voice"""
+    try:
+        index = int(voice_id) - 1
+        if 0 <= index < len(voices_list):
+            return {
+                "id": voice_id,
+                "name": voices_list[index],
+                "voice_code": voices_map[voice_id]
+            }
+        return None
+    except (ValueError, IndexError):
+        return None
+
+def get_voices_by_language(language: str) -> List[str]:
+    """Get voices filtered by language"""
+    language_voices = []
+    for i, voice_name in enumerate(voices_list, 1):
+        if language.lower() in voice_name.lower():
+            language_voices.append(str(i))
+    return language_voices
+
+def validate_text_length(text: str) -> bool:
+    """Validate if text is within acceptable length limits"""
+    if not text:
+        return False
+    
+    # Check byte length (TikTok TTS has limits)
+    byte_length = len(text.encode('utf-8'))
+    return byte_length <= Config.TEXT_BYTE_LIMIT
+
+def split_text_if_needed(text: str) -> List[str]:
+    """Split text into chunks if it exceeds the limit"""
+    if validate_text_length(text):
+        return [text]
+    
+    # Split text into sentences
+    sentences = text.split('. ')
+    chunks = []
+    current_chunk = ""
+    
+    for sentence in sentences:
+        test_chunk = current_chunk + (". " if current_chunk else "") + sentence
+        if validate_text_length(test_chunk):
+            current_chunk = test_chunk
+        else:
+            if current_chunk:
+                chunks.append(current_chunk)
+            current_chunk = sentence
+    
+    if current_chunk:
+        chunks.append(current_chunk)
+    
+    return chunks
