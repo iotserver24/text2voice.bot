@@ -7,7 +7,8 @@ import logging
 from io import BytesIO
 from functions import (
     generate_audio, split_text, check_service_availability,
-    get_voice_info, get_available_providers, get_voices_by_provider
+    get_voice_info, get_available_providers, get_voices_by_provider,
+    voices_list, voices_map, provider_map
 )
 
 # Configure logging

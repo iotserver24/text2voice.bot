@@ -6,7 +6,8 @@ import logging
 from io import BytesIO
 from functions import (
     generate_audio, split_text, check_service_availability,
-    get_voice_info, get_available_providers, get_voices_by_provider
+    get_voice_info, get_available_providers, get_voices_by_provider,
+    voices_list, voices_map, provider_map
 )
 from dotenv import load_dotenv
 
@@ -294,6 +295,7 @@ async def process_tts_request(message, text, voice_id):
         
         # Override provider if user has preference
         if 'provider' in user_prefs and provider != user_prefs['provider']:
+            # Get first voice from preferred provider
             preferred_voices = get_voices_by_provider(user_prefs['provider'])
             if preferred_voices:
                 voice_id = preferred_voices[0]
