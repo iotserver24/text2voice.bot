@@ -1,0 +1,50 @@
+
+### Long Text:
+The bot automatically splits texts longer than 300 characters into multiple parts and processes them sequentially.
+
+## Voice Providers Comparison 📊
+
+| Provider | Voices | Languages | Quality | Cost |
+|----------|--------|-----------|---------|------|
+| TikTok TTS | 34 | 10 | Good | Free |
+| Google Cloud | 15 | 15 | Excellent | Pay-per-use |
+| Azure Speech | 15 | 15 | Excellent | Pay-per-use |
+| AWS Polly | 15 | 15 | Very Good | Pay-per-use |
+
+## Configuration ⚙️
+
+### Text Limits:
+- **Single chunk**: 300 bytes
+- **Maximum total**: 3000 characters
+- **Chunking**: Automatic for long texts
+
+### Audio Settings:
+- **Format**: MP3
+- **Quality**: High (16kHz, 128kbps)
+- **Speed**: 0.5x - 2.0x (Google/Azure)
+- **Pitch**: -20 to +20 (Google/Azure)
+
+## Troubleshooting 🔧
+
+### Common Issues:
+
+1. **Bot not responding**:
+   - Check if API credentials are correct
+   - Verify bot token is valid
+   - Check internet connection
+
+2. **TikTok TTS not working**:
+   - The service might be temporarily down
+   - Try using a different provider
+
+3. **Google/Azure/AWS not working**:
+   - Verify API keys are correct
+   - Check if you have sufficient credits/quota
+   - Ensure API is enabled in your cloud console
+
+4. **Long text processing fails**:
+   - Text might be too long (>3000 characters)
+   - Try splitting it manually
+
+### Debug Mode:
+Enable debug logging by setting the environment variable:
