@@ -1,58 +1,39 @@
-# TikTok TTS Telegram Bot 🤖🎙️
+# Multi-Provider TTS Bot 🤖🎙️
 
-Welcome to the TikTok TTS Telegram Bot repository! This bot converts text messages into speech using the TikTok TTS (Text-to-Speech) service and sends the audio back to the user.
+Welcome to the Multi-Provider TTS Bot repository! This bot converts text messages into speech using multiple TTS (Text-to-Speech) services and supports both Telegram and Discord platforms.
 
 ## Features ✨
 
-- Convert text to speech with various voices.
-- Easy-to-use Telegram interface.
-- Supports multiple languages and accents.
+- **Multiple TTS Providers**: Support for TikTok TTS, Google Cloud TTS, and Azure Speech Services
+- **Multi-Platform**: Works on both Telegram and Discord
+- **Voice Customization**: Adjust speed, pitch, and audio format
+- **Voice Preview**: Preview voices before using them
+- **Multiple Languages**: Supports various languages and accents
+- **Easy-to-Use Interface**: Simple commands and interactive menus
+
+## Supported Platforms 🚀
+
+### Telegram Bot
+- Interactive inline keyboards for voice selection
+- Settings configuration with speed, pitch, and format options
+- Voice preview functionality
+
+### Discord Bot
+- Slash commands and prefix commands
+- Dropdown menus for settings
+- Rich embeds for better user experience
 
 ## Requirements 🛠️
 
-- Python 3.x
+- Python 3.8+
 - `requests` library
-- `telethon` library
+- `telethon` library (for Telegram)
+- `discord.py` library (for Discord)
+- `google-cloud-texttospeech` (for Google TTS)
+- `azure-cognitiveservices-speech` (for Azure Speech)
+- `python-dotenv` for environment variables
 
 ## Installation and Usage 🚀
 
-1. Clone this repository:
+### 1. Clone the repository:
 
-    ```bash
-    git clone https://github.com/Harshit-shrivastav/TikTok-TTS-Bot.git
-    ```
-
-2. Install the required dependencies:
-
-    ```bash
-    pip install -r requirements.txt
-    ```
-
-3. Set up your Telegram bot:
-
-    - Create a new bot and get the API token from the BotFather on Telegram.
-    - Set the `API_ID`, `API_HASH`, and `BOT_TOKEN` as environment variables.
-
-4. Run the bot:
-
-    ```bash
-    python main.py
-    ```
-
-5. Interact with the bot by sending messages and selecting voices using the provided commands.
-
-## Commands 🤖
-
-- `/start`: Start the bot and receive a greeting message.
-
-## Contributing 🤝
-
-Contributions are welcome! If you have any ideas, enhancements, or bug fixes, feel free to open an issue or submit a pull request.
-
-## License 📝
-
-This project is licensed under the [MIT License](LICENSE).
-
----
-
-Feel free to ⭐ this repository if you found it helpful! Happy coding! 🚀
