@@ -1,1 +1,9 @@
+# Core Telegram bot dependency
 telethon
+
+# Discord bot dependencies
+discord.py>=2.0.0
+
+# Optional TTS providers
+google-cloud-texttospeech  # Google Cloud TTS
+requests                   # HTTP requests (already used)
