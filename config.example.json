@@ -1,0 +1,57 @@
+{
+  "telegram": {
+    "api_id": "YOUR_TELEGRAM_API_ID",
+    "api_hash": "YOUR_TELEGRAM_API_HASH",
+    "bot_token": "YOUR_TELEGRAM_BOT_TOKEN"
+  },
+  "discord": {
+    "bot_token": "YOUR_DISCORD_BOT_TOKEN",
+    "guild_id": "YOUR_DISCORD_GUILD_ID"
+  },
+  "tts": {
+    "default_provider": "tiktok",
+    "text_byte_limit": 300,
+    "audio_format": "mp3",
+    "tiktok_endpoint": "https://tiktok-tts.weilnet.workers.dev",
+    "speed": 1.0,
+    "pitch": 0.0
+  },
+  "google_tts": {
+    "credentials_path": "/path/to/google-credentials.json",
+    "enabled": false
+  },
+  "openai_tts": {
+    "api_key": "YOUR_OPENAI_API_KEY",
+    "enabled": false
+  },
+  "aws_polly": {
+    "access_key_id": "YOUR_AWS_ACCESS_KEY_ID",
+    "secret_access_key": "YOUR_AWS_SECRET_ACCESS_KEY",
+    "region": "us-east-1",
+    "enabled": false
+  },
+  "azure_speech": {
+    "subscription_key": "YOUR_AZURE_SPEECH_SUBSCRIPTION_KEY",
+    "service_region": "eastus",
+    "enabled": false
+  },
+  "features": {
+    "voice_preview": true,
+    "batch_processing": true,
+    "ssml_support": true,
+    "speed_control": true,
+    "pitch_control": true,
+    "voice_cloning": false,
+    "language_detection": false
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "enabled": false
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "bot.log",
+    "console": true
+  }
+}
