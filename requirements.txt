@@ -1,1 +1,11 @@
 telethon
+requests
+google-cloud-texttospeech
+openai
+boto3
+azure-cognitiveservices-speech
+pyttsx3
+fastapi
+uvicorn
+discord.py
+python-dotenv
